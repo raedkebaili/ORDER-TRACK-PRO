@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<title>Configuration réseau — OrderTrack Pro</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #0f172a; color: #e2e8f0;
+  }
+  h1 { font-size: 16px; margin: 0 0 4px; color: #f8fafc; }
+  p.subtitle { font-size: 12px; color: #94a3b8; margin: 0 0 20px; }
+  .option {
+    border: 1px solid #334155; border-radius: 12px; padding: 14px 16px; margin-bottom: 12px;
+    cursor: pointer; transition: border-color .15s, background .15s;
+  }
+  .option:hover { border-color: #475569; }
+  .option.selected { border-color: #3b82f6; background: rgba(59,130,246,0.08); }
+  .option label { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; font-size: 13px; font-weight: 600; }
+  .option input[type="radio"] { margin-top: 2px; }
+  .option .desc { font-size: 11px; color: #94a3b8; font-weight: 400; margin-top: 4px; }
+  .field { margin-top: 12px; display: none; }
+  .field.visible { display: block; }
+  .field label { display: block; font-size: 11px; color: #cbd5e1; margin-bottom: 6px; }
+  .field input {
+    width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid #334155;
+    background: #1e293b; color: #f1f5f9; font-size: 13px;
+  }
+  .hint { font-size: 10px; color: #64748b; margin-top: 6px; }
+  .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 22px; }
+  button {
+    padding: 8px 16px; border-radius: 8px; border: none; font-size: 13px; font-weight: 500; cursor: pointer;
+  }
+  button.secondary { background: #334155; color: #e2e8f0; }
+  button.primary { background: #3b82f6; color: white; }
+  button.primary:disabled { opacity: .5; cursor: not-allowed; }
+  #error { display: none; margin-top: 10px; padding: 8px 10px; background: rgba(239,68,68,0.15); border: 1px solid #ef4444; color: #fca5a5; border-radius: 8px; font-size: 12px; }
+  #success { display: none; margin-top: 10px; padding: 8px 10px; background: rgba(34,197,94,0.15); border: 1px solid #22c55e; color: #86efac; border-radius: 8px; font-size: 12px; }
+</style>
+</head>
+<body>
+  <h1>🌐 Configuration réseau (multi-utilisateur)</h1>
+  <p class="subtitle">Choisissez comment cette machine se connecte à OrderTrack Pro.</p>
+
+  <div class="option" id="opt-host">
+    <label>
+      <input type="radio" name="mode" value="host" id="radio-host" />
+      <div>
+        🖥️ Héberger le serveur (Host)
+        <div class="desc">Cette machine démarre son propre serveur Next.js et se connecte à PostgreSQL via .env. Les autres utilisateurs pourront s'y connecter en mode « Client ».</div>
+      </div>
+    </label>
+  </div>
+
+  <div class="option" id="opt-client">
+    <label>
+      <input type="radio" name="mode" value="client" id="radio-client" />
+      <div>
+        💻 Se connecter à un serveur distant (Client)
+        <div class="desc">Cette machine ne démarre aucun serveur local ; elle se connecte au serveur d'une autre machine (le « Host ») pour permettre plusieurs utilisateurs simultanés sur la même base de données.</div>
+      </div>
+    </label>
+    <div class="field" id="field-url">
+      <label for="server-url">Adresse du serveur hôte</label>
+      <input type="text" id="server-url" placeholder="http://192.168.1.10:3456" />
+      <div class="hint">Demandez cette adresse à la personne qui héberge le serveur (menu Aide &gt; À propos sur sa machine).</div>
+    </div>
+  </div>
+
+  <div id="error"></div>
+  <div id="success"></div>
+
+  <div class="actions">
+    <button class="secondary" id="btn-cancel">Annuler</button>
+    <button class="primary" id="btn-save">Enregistrer &amp; Redémarrer</button>
+  </div>
+
+  <script src="settings-renderer.js"></script>
+</body>
+</html>

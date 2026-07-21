@@ -1,0 +1,116 @@
+Structure du projet - OrderTrack Pro
+=====================================
+(Régénéré en UTF-8 - reflète l'architecture PostgreSQL / Drizzle ORM actuelle)
+
+.
+├── .env.example
+├── README.md
+├── drizzle.config.ts            # Config Drizzle ORM (lit DATABASE_URL depuis .env)
+├── eslint.config.mjs
+├── next.config.ts
+├── package.json
+├── postcss.config.mjs
+├── setup.bat                    # Script one-click (Windows)
+├── setup.sh                     # Script one-click (macOS/Linux)
+├── tsconfig.json
+│
+├── electron-app/                # Application Desktop (Electron)
+│   ├── main.js                  # Processus principal (dev/prod modes, host/client, raccourcis)
+│   ├── preload.js                # Bridge sécurisé (onShortcut, isElectron...)
+│   ├── settings.html             # Fenêtre "Configuration réseau" (host/client)
+│   ├── settings-renderer.js       # Logique JS de la fenêtre de configuration
+│   ├── settings-preload.js        # Bridge sécurisé pour la fenêtre de configuration
+│   ├── package.json
+│   ├── setup-electron.sh          # bash: [start|dev|build|build:all|build:win-setup|build:win-portable|build:win-all]
+│   └── setup-electron.bat         # Windows: mêmes modes que setup-electron.sh
+│
+└── src/
+    ├── app/
+    │   ├── globals.css
+    │   ├── layout.tsx
+    │   ├── page.tsx              # Application principale (SPA shell)
+    │   │
+    │   ├── login/
+    │   │   └── page.tsx
+    │   │
+    │   └── api/
+    │       ├── activity/
+    │       │   └── route.ts
+    │       ├── agencies/
+    │       │   ├── route.ts
+    │       │   └── [id]/route.ts
+    │       ├── auth/
+    │       │   ├── login/route.ts
+    │       │   ├── logout/route.ts
+    │       │   └── me/route.ts
+    │       ├── backup/
+    │       │   └── route.ts       # Sauvegarde / restauration complète (SuperAdmin)
+    │       ├── clients/
+    │       │   ├── route.ts
+    │       │   └── [id]/route.ts
+    │       ├── dashboard/
+    │       │   └── route.ts
+    │       ├── expedition/
+    │       │   ├── route.ts
+    │       │   └── [itemId]/route.ts
+    │       ├── health/
+    │       │   └── route.ts
+    │       ├── import/
+    │       │   └── route.ts
+    │       ├── library/
+    │       │   ├── affaires/route.ts
+    │       │   ├── articles/route.ts
+    │       │   ├── production-units/route.ts
+    │       │   └── tech/route.ts
+    │       ├── matieres/
+    │       │   └── route.ts
+    │       ├── notifications/
+    │       │   ├── route.ts
+    │       │   └── [id]/route.ts
+    │       ├── order-modifications/
+    │       │   └── [id]/route.ts
+    │       ├── orders/
+    │       │   ├── route.ts
+    │       │   ├── export/route.ts
+    │       │   ├── next-number/route.ts
+    │       │   └── [id]/route.ts
+    │       ├── production/
+    │       │   └── route.ts
+    │       ├── search/
+    │       │   └── route.ts
+    │       ├── templates/
+    │       │   └── route.ts
+    │       └── users/
+    │           ├── route.ts
+    │           └── [id]/route.ts
+    │
+    ├── components/
+    │   ├── AgenciesView.tsx
+    │   ├── AutocompleteInput.tsx
+    │   ├── BackupView.tsx         # Sauvegarde / restauration (SuperAdmin)
+    │   ├── ClientsView.tsx
+    │   ├── DashboardView.tsx
+    │   ├── ExpeditionView.tsx
+    │   ├── MatiereView.tsx
+    │   ├── OrdersView.tsx
+    │   ├── ProductionView.tsx
+    │   ├── Sidebar.tsx
+    │   ├── UsersView.tsx
+    │   └── WatchdogView.tsx
+    │
+    ├── db/
+    │   ├── index.ts               # Connexion PostgreSQL (Drizzle, pool multi-utilisateur)
+    │   └── schema.ts              # Schéma de base de données (pg-core)
+    │
+    ├── types/
+    │   └── electron.d.ts          # Types pour window.electronAPI (raccourcis, etc.)
+    │
+    └── lib/
+        ├── api-helpers.ts
+        ├── api.ts
+        ├── auth-context.tsx
+        ├── auth.ts
+        ├── db-error.ts        # Messages d'erreur PostgreSQL clairs (schéma manquant, etc.)
+        ├── excel.ts
+        ├── tech-categories.ts
+        └── types.ts

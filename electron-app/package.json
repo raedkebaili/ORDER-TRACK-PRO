@@ -1,0 +1,85 @@
+{
+  "name": "ordertrack-pro-electron",
+  "version": "1.0.0",
+  "description": "OrderTrack Pro - Desktop Application (Electron)",
+  "main": "main.js",
+  "scripts": {
+    "start": "cross-env ELECTRON_START_MODE=production electron .",
+    "dev": "cross-env ELECTRON_START_MODE=development electron .",
+    "prebuild:mac": "node prepare-build.js",
+    "build:mac": "electron-builder --mac",
+    "prebuild:win": "node prepare-build.js",
+    "build:win": "electron-builder --win nsis portable",
+    "prebuild:win:setup": "node prepare-build.js",
+    "build:win:setup": "electron-builder --win nsis",
+    "prebuild:win:portable": "node prepare-build.js",
+    "build:win:portable": "electron-builder --win portable",
+    "prebuild:linux": "node prepare-build.js",
+    "build:linux": "electron-builder --linux",
+    "prebuild:all": "node prepare-build.js",
+    "build:all": "electron-builder --mac --win --linux",
+    "setup": "bash setup-electron.sh"
+  },
+  "build": {
+    "appId": "com.ordertrack.pro",
+    "productName": "OrderTrack Pro",
+    "directories": {
+      "output": "dist-electron"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "settings.html",
+      "settings-renderer.js",
+      "settings-preload.js",
+      "package.json",
+      "assets/**/*"
+    ],
+    "extraResources": [
+      { "from": "../.next", "to": "app/.next" },
+      { "from": "../.electron-build-deps/node_modules", "to": "app/node_modules" },
+      { "from": "../package.json", "to": "app/package.json" },
+      { "from": "../next.config.ts", "to": "app/next.config.ts" },
+      { "from": "../drizzle.config.ts", "to": "app/drizzle.config.ts" },
+      { "from": "../src/db/schema.ts", "to": "app/src/db/schema.ts" },
+      { "from": "../.env.example", "to": "app/.env.example" }
+    ],
+    "mac": {
+      "category": "public.app-category.business",
+      "icon": "assets/icon.icns",
+      "target": ["dmg", "zip"]
+    },
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ],
+      "artifactName": "${productName}-${version}-${arch}-${target}.${ext}"
+    },
+    "linux": {
+      "icon": "assets/icon.png",
+      "target": ["AppImage", "deb"],
+      "category": "Office"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "allowElevation": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "OrderTrack Pro",
+      "artifactName": "${productName}-Setup-${version}-${arch}.${ext}",
+      "deleteAppDataOnUninstall": false
+    },
+    "portable": {
+      "artifactName": "${productName}-Portable-${version}-${arch}.${ext}"
+    }
+  },
+  "devDependencies": {
+    "cross-env": "^7.0.3",
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  }
+}
